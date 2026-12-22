@@ -35,7 +35,7 @@ $difficult = ['1' => 'Facile','2'=>'Moyenne' ,'3'=>'Difficile'];
         <h1>Sujets de veille</h1>
         <p class="subtitle">Les sujets proposés par l'équipe pédagogique.</p>
     </div>
-    <a class="btn" href="../sujets/create.html">+ Ajouter un sujet</a>
+    <a class="btn" href="../sujets/create.php">+ Ajouter un sujet</a>
 </div>
 
 <!-- Message de succès -->
