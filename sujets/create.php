@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . "/../database.php";
+$erreurs= [];
 if($_SERVER["REQUEST_METHOD"] === 'POST')
 {
     $titre = $_POST['titre'];
@@ -7,9 +8,20 @@ if($_SERVER["REQUEST_METHOD"] === 'POST')
     $difficulte =  $_POST["difficulte"];
     $description =  $_POST["description"];
     $formateurs_id = (int) $_POST["formateur_id"];
-    $pdo->query("INSERT INTO sujets (titre, categorie, difficulte, description_sujet, date_sujet, formateurs_id) VALUES('$titre', '$categorie', '$difficulte' ,'$description',CURRENT_DATE,'$formateurs_id')");
-    header("location: index.php");
-    exit;
+    if($titre === ''){
+        $erreurs[] = 'Le titre est obligatoire.';
+    }
+    if($categorie ===''){
+        $erreurs[] = 'La categorie est obligatoire.';
+    }
+    if($description === ''){
+        $erreurs[] = 'la difficulte est obligatoire.';
+    }
+    if(count($erreurs) === 0){
+        $pdo->query("INSERT INTO sujets (titre, categorie, difficulte, description_sujet, date_sujet, formateurs_id) VALUES('$titre', '$categorie', '$difficulte' ,'$description',CURRENT_DATE,'$formateurs_id')");
+        header("location: index.php");
+         exit;
+    }  
 }
 ?>
 <!doctype html>
@@ -56,13 +68,16 @@ $formateur = $pdo->query(
 </div>
 
 <!-- Message d'erreur -->
+ <?php if(count($erreurs) != 0) :?>
 <div class="alert alert-error">
     Merci de corriger les erreurs suivantes :
     <ul>
-        <li>Le titre est obligatoire.</li>
+        <?php foreach($erreurs as $erreur) :?>
+        <li><?= htmlspecialchars($erreur)  ?></li>
+        <?php endforeach; ?>
     </ul>
 </div>
-
+<?php endif;?>
 <!-- Formulaire -->
 <section class="card">
     <form class="form" method="post" action="" novalidate>

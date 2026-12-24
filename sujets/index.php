@@ -1,11 +1,12 @@
 <?php 
 require __DIR__ ."/../database.php";
 $sujets = $pdo->query(
-    'SELECT sujets.titre , sujets.categorie , sujets.difficulte,formateurs.nom ,formateurs.prenom
+    'SELECT sujets.id,sujets.titre , sujets.categorie , sujets.difficulte,formateurs.nom ,formateurs.prenom
      FROM sujets JOIN formateurs ON formateurs.id=sujets.formateurs_id
      ORDER BY sujets.titre '
 )->fetchAll();
 $difficult = ['1' => 'Facile','2'=>'Moyenne' ,'3'=>'Difficile'];
+$categories= ['front' => 'Frontend','back'=> 'Backend','bdd'=> 'Base de données','outils'=>'Outils','soft_skills'=>'Soft skills' ]
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -64,13 +65,21 @@ $difficult = ['1' => 'Facile','2'=>'Moyenne' ,'3'=>'Difficile'];
             <?php foreach ($sujets as $sujet) :?>
             <tr>
                 <td><?= htmlspecialchars($sujet['titre']) ?></td>
-                <td><span class="badge"><?= htmlspecialchars($sujet['categorie']) ?></span></td>
+                <td><span class="badge"><?= htmlspecialchars($categories[$sujet['categorie']]) ?></span></td>
+                <?php if($difficult[$sujet['difficulte']] === 'Facile') :?>
                 <td><span class="badge badge-green"><?= $difficult[$sujet['difficulte']] ?></span></td>
+                <?php endif;?>
+                <?php if($difficult[$sujet['difficulte']] === 'Difficile') :?>
+                <td><span class="badge badge-red"><?= $difficult[$sujet['difficulte']] ?></span></td>
+                <?php endif;?>
+                <?php if($difficult[$sujet['difficulte']] === 'Moyenne') :?>
+                <td><span class="badge badge-amber"><?= $difficult[$sujet['difficulte']] ?></span></td>
+                <?php endif;?>
                 <td><?= htmlspecialchars($sujet['nom']." ".$sujet['prenom']) ?></td>
                 <td class="actions">
-                    <a class="btn btn-light btn-sm" href="../sujets/edit.html?id=1">Modifier</a>
-                    <form method="post" action="#">
-                        <input type="hidden" name="id" value="1">
+                    <a class="btn btn-light btn-sm" href="../sujets/edit.html?id=<?= $sujet['id'] ?>">Modifier</a>
+                    <form method="post" action="delete.php">
+                        <input type="hidden" name="id" value="<?= $sujet['id'] ?>">
                         <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
                     </form>
                 </td>
