@@ -17,11 +17,15 @@ if($_SERVER["REQUEST_METHOD"] === 'POST')
     if($description === ''){
         $erreurs[] = 'la difficulte est obligatoire.';
     }
+    if($formateurs_id === 0) {
+         $erreurs[] = 'les formateurs sont obligatoires.';
+    }
     if(count($erreurs) === 0){
         $pdo->query("INSERT INTO sujets (titre, categorie, difficulte, description_sujet, date_sujet, formateurs_id) VALUES('$titre', '$categorie', '$difficulte' ,'$description',CURRENT_DATE,'$formateurs_id')");
         header("location: index.php");
          exit;
-    }  
+    } 
+    
 }
 ?>
 <!doctype html>

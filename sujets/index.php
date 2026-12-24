@@ -77,7 +77,7 @@ $categories= ['front' => 'Frontend','back'=> 'Backend','bdd'=> 'Base de données
                 <?php endif;?>
                 <td><?= htmlspecialchars($sujet['nom']." ".$sujet['prenom']) ?></td>
                 <td class="actions">
-                    <a class="btn btn-light btn-sm" href="../sujets/edit.html?id=<?= $sujet['id'] ?>">Modifier</a>
+                    <a class="btn btn-light btn-sm" href="../sujets/edit.php?id=<?= $sujet['id'] ?>">Modifier</a>
                     <form method="post" action="delete.php">
                         <input type="hidden" name="id" value="<?= $sujet['id'] ?>">
                         <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
