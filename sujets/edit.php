@@ -14,7 +14,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
     if($categorie ===''){
         $erreurs[] = 'La categorie est obligatoire.';
     }
-    if($description === ''){
+    if($difficulte === ''){
         $erreurs[] = 'la difficulte est obligatoire.';
     }
     if($formateurs_id === 0) {
@@ -22,7 +22,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
     }
     if(count($erreurs) === 0){
         $pdo->query("UPDATE sujets SET titre ='$titre', categorie ='$categorie', difficulte = '$difficulte', description_sujet ='$description', formateurs_id='$formateurs_id' WHERE id = $id");
-        header("location: index.php");
+        header("location: index.php?message=successmodifier");
          exit;
     } 
 } 

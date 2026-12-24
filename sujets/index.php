@@ -40,11 +40,21 @@ $categories= ['front' => 'Frontend','back'=> 'Backend','bdd'=> 'Base de données
 </div>
 
 <!-- Message de succès -->
-<div class="alert alert-success">Le sujet a bien été enregistré.</div>
+<?php if (isset($_GET['message']) && $_GET['message'] === 'success'): ?>
+    <div class="alert alert-success">Sujet supprimé avec succès !</div>
+<?php endif; ?>
+<?php if (isset($_GET['message']) && $_GET['message'] === 'successajouter'): ?>
+    <div class="alert alert-success">Le sujet a bien été enregistré.</div>
+<?php endif; ?>
+<?php if (isset($_GET['message']) && $_GET['message'] === 'successmodifier'): ?>
+    <div class="alert alert-success">Sujet modifié avec succès !</div>
+<?php endif; ?>
+
 
 <!-- Message d'erreur -->
+<?php if (isset($_GET['message']) && $_GET['message'] === 'suppression'): ?>
 <div class="alert alert-error">Ce sujet a déjà été présenté : il ne peut pas être supprimé.</div>
-
+<?php endif; ?>
 <!-- Tableau des sujets -->
 <section class="card table-wrap">
     <table>
