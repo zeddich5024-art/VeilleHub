@@ -1,3 +1,16 @@
+<?php 
+require __DIR__ . "/database.php";
+$formateurs=$pdo->query("SELECT * FROM formateurs")->fetchAll();
+$sujets_note=$pdo->query("SELECT titre,ROUND(AVG(note),2) AS moyeen_note FROM sujets JOIN presentations ON sujets.id=presentations.sujet_id GROUP BY titre ORDER BY moyeen_note DESC LIMIT 3")->fetchall();
+$appren_note=$pdo->query("SELECT nom,prenom,ROUND(AVG(note),2) AS moyeen_note FROM apprenants JOIN presentations ON apprenants.id=presentations.apprenant_id GROUP BY nom,prenom ORDER BY moyeen_note DESC LIMIT 3")->fetchall();
+$nmb_categor=$pdo->query("SELECT categorie,COUNT(*) FROM sujets GROUP BY categorie ORDER BY COUNT(*) DESC ")->fetchall();
+$nmbsujets=$pdo->query("SELECT COUNT(*) FROM sujets")->fetchColumn();
+$nmbappren=$pdo->query("SELECT COUNT(*) FROM apprenants")->fetchColumn();
+$nmbpres=$pdo->query("SELECT COUNT(*) FROM presentations")->fetchColumn();
+$moyeen_note=$pdo->query("SELECT ROUND(AVG(note),2)  FROM presentations")->fetchColumn();
+?>
+
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -10,10 +23,10 @@
 <!-- Barre de navigation -->
 <header class="topbar">
     <div class="topbar-inner">
-        <a class="brand" href="index.html">Veille<span>Hub</span></a>
+        <a class="brand" href="index.php">Veille<span>Hub</span></a>
         <nav class="nav">
-            <a href="index.html">Statistiques</a>
-            <a href="sujets/index.html">Sujets</a>
+            <a href="index.php">Statistiques</a>
+            <a href="sujets/index.php">Sujets</a>
             <a href="apprenants/index.html">Apprenants</a>
             <a href="presentations/index.html">Présentations</a>
         </nav>
@@ -31,19 +44,19 @@
 <!-- Chiffres clés -->
 <section class="kpis">
     <div class="kpi">
-        <div class="kpi-value">18</div>
+        <div class="kpi-value"><?= $nmbappren ?></div>
         <div class="kpi-label">Apprenants</div>
     </div>
     <div class="kpi">
-        <div class="kpi-value">12</div>
+        <div class="kpi-value"><?= $nmbsujets ?></div>
         <div class="kpi-label">Sujets de veille</div>
     </div>
     <div class="kpi">
-        <div class="kpi-value">25</div>
+        <div class="kpi-value"><?= $nmbpres ?></div>
         <div class="kpi-label">Présentations</div>
     </div>
     <div class="kpi">
-        <div class="kpi-value">14.3</div>
+        <div class="kpi-value"><?= $moyeen_note ?></div>
         <div class="kpi-label">Note moyenne / 20</div>
     </div>
 </section>
@@ -53,28 +66,27 @@
     <section class="card">
         <h2>Note moyenne par sujet</h2>
         <ul class="list">
-            <li><span>Docker pour les débutants</span><strong>16.5</strong></li>
-            <li><span>Les jointures SQL</span><strong>15.0</strong></li>
-            <li><span>Git : les branches</span><strong>13.8</strong></li>
+            <?php foreach($sujets_note as $element) :?>
+            <li><span><?= htmlspecialchars($element['titre'])  ?></span><strong><?= $element['moyeen_note']?></strong></li>
+            <?php endforeach;?>
         </ul>
     </section>
 
     <section class="card">
         <h2>Top 3 des apprenants</h2>
         <ul class="list">
-            <li><span>1. Salma Idrissi</span><strong>17.5</strong></li>
-            <li><span>2. Yassine Amrani</span><strong>16.0</strong></li>
-            <li><span>3. Hiba Ouali</span><strong>15.5</strong></li>
+            <?php foreach($appren_note as $element) :?>
+            <li><span><?= htmlspecialchars($element['nom'] . " " .$element['prenom']) ?></span><strong><?= $element['moyeen_note']?></strong></li>
+            <?php endforeach; ?>
         </ul>
     </section>
 
     <section class="card">
         <h2>Présentations par catégorie</h2>
         <ul class="list">
-            <li><span>Backend</span><strong>9</strong></li>
-            <li><span>Base de données</span><strong>7</strong></li>
-            <li><span>Outils</span><strong>5</strong></li>
-            <li><span>Frontend</span><strong>4</strong></li>
+            <?php foreach($nmb_categor as $categor) :?>
+            <li><span><?= htmlspecialchars($categor['categorie']) ?></span><strong><?= $categor['COUNT(*)'] ?></strong></li>
+            <?php endforeach; ?>
         </ul>
     </section>
 
