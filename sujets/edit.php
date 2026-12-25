@@ -47,8 +47,8 @@ $formateur=$pdo->query("SELECT id,nom,prenom FROM formateurs ORDER BY id")->fetc
         <nav class="nav">
             <a href="../index.php">Statistiques</a>
             <a href="../sujets/index.php">Sujets</a>
-            <a href="../apprenants/index.html">Apprenants</a>
-            <a href="../presentations/index.html">Présentations</a>
+            <a href="../apprenants/index.php">Apprenants</a>
+            <a href="../presentations/index.php">Présentations</a>
         </nav>
     </div>
 </header>
@@ -76,7 +76,7 @@ $formateur=$pdo->query("SELECT id,nom,prenom FROM formateurs ORDER BY id")->fetc
 <?php endif;?>
 <!-- Formulaire -->
 <section class="card">
-    <form class="form" method="post" action="" novalidate>
+    <form class="form" method="post" action="edit.php?id=<?= $id ?>" novalidate>
         <input type="hidden" name="id" value="<?= $id ?>">
 
         <div>
@@ -121,7 +121,7 @@ $formateur=$pdo->query("SELECT id,nom,prenom FROM formateurs ORDER BY id")->fetc
 
         <div class="form-actions">
             <button class="btn" type="submit">Enregistrer les modifications</button>
-            <a class="btn btn-light" href="../sujets/index.html">Annuler</a>
+            <a class="btn btn-light" href="../sujets/index.php">Annuler</a>
         </div>
     </form>
 </section>

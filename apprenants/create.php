@@ -48,12 +48,12 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
 <!-- Barre de navigation -->
 <header class="topbar">
     <div class="topbar-inner">
-        <a class="brand" href="../index.html">Veille<span>Hub</span></a>
+        <a class="brand" href="../index.php">Veille<span>Hub</span></a>
         <nav class="nav">
-            <a href="../index.html">Statistiques</a>
+            <a href="../index.php">Statistiques</a>
             <a href="../sujets/index.php">Sujets</a>
             <a href="../apprenants/index.php">Apprenants</a>
-            <a href="../presentations/index.html">Présentations</a>
+            <a href="../presentations/index.php">Présentations</a>
         </nav>
     </div>
 </header>
@@ -64,7 +64,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
         <h1>Ajouter un apprenant</h1>
         <p class="subtitle">Inscrire un apprenant dans VeilleHub.</p>
     </div>
-    <a class="btn btn-light" href="../apprenants/index.html">← Retour à la liste</a>
+    <a class="btn btn-light" href="../apprenants/index.php">← Retour à la liste</a>
 </div>
 
 <!-- Message d'erreur -->
@@ -80,7 +80,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
 <?php endif; ?>
 <!-- Formulaire -->
 <section class="card">
-    <form class="form" method="post" action="" novalidate>
+    <form class="form" method="post" action="create.php" novalidate>
         <div class="form-row">
             <div>
                 <label for="nom">Nom</label>
@@ -99,7 +99,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
 
         <div>
             <label for="classe">Classe <span class="hint">(A1 par défaut)</span></label>
-            <input type="text" id="classe" name="classe" value="A1">
+            <input type="text" id="classe" name="classe" value="">
         </div>
 
         <div class="form-actions">

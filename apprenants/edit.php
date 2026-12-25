@@ -50,12 +50,12 @@ $apprenants=$pdo->query("SELECT * FROM apprenants WHERE id = $id")->fetch();
 <!-- Barre de navigation -->
 <header class="topbar">
     <div class="topbar-inner">
-        <a class="brand" href="../index.html">Veille<span>Hub</span></a>
+        <a class="brand" href="../index.php">Veille<span>Hub</span></a>
         <nav class="nav">
-            <a href="../index.html">Statistiques</a>
-            <a href="../sujets/index.html">Sujets</a>
-            <a href="../apprenants/index.html">Apprenants</a>
-            <a href="../presentations/index.html">Présentations</a>
+            <a href="../index.php">Statistiques</a>
+            <a href="../sujets/index.php">Sujets</a>
+            <a href="../apprenants/index.php">Apprenants</a>
+            <a href="../presentations/index.php">Présentations</a>
         </nav>
     </div>
 </header>
@@ -66,7 +66,7 @@ $apprenants=$pdo->query("SELECT * FROM apprenants WHERE id = $id")->fetch();
         <h1>Modifier un apprenant</h1>
         <p class="subtitle">Mettre à jour les informations de l'apprenant.</p>
     </div>
-    <a class="btn btn-light" href="../apprenants/index.html">← Retour à la liste</a>
+    <a class="btn btn-light" href="../apprenants/index.php">← Retour à la liste</a>
 </div>
 <!-- Message d'erreur -->
 <?php if(count($erreurs)!=0) : ?>
@@ -81,8 +81,8 @@ $apprenants=$pdo->query("SELECT * FROM apprenants WHERE id = $id")->fetch();
 <?php endif; ?>
 <!-- Formulaire -->
 <section class="card">
-    <form class="form" method="post" action="" novalidate>
-        <input type="hidden" name="id" value="1">
+    <form class="form" method="post" action="edit.php?id=<?= $id ?>" novalidate>
+        <input type="hidden" name="id" value="<?= $id ?>">
 
         <div class="form-row">
             <div>

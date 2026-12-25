@@ -8,6 +8,9 @@ $nmbsujets=$pdo->query("SELECT COUNT(*) FROM sujets")->fetchColumn();
 $nmbappren=$pdo->query("SELECT COUNT(*) FROM apprenants")->fetchColumn();
 $nmbpres=$pdo->query("SELECT COUNT(*) FROM presentations")->fetchColumn();
 $moyeen_note=$pdo->query("SELECT ROUND(AVG(note),2)  FROM presentations")->fetchColumn();
+$sujets_non_présonter=$pdo->query("SELECT titre , difficulte FROM sujets LEFT JOIN presentations ON sujets.id = presentations.sujet_id  WHERE presentations.id IS NULL")->fetchAll();
+$difficult = ['1' => 'Facile','2'=>'Moyenne' ,'3'=>'Difficile'];
+$apprenants_sans_presentation = $pdo->query("SELECT nom, prenom FROM apprenants LEFT JOIN presentations ON apprenants.id = presentations.apprenant_id WHERE presentations.id IS NULL")->fetchAll();
 ?>
 
 
@@ -93,15 +96,18 @@ $moyeen_note=$pdo->query("SELECT ROUND(AVG(note),2)  FROM presentations")->fetch
     <section class="card">
         <h2>Sujets jamais présentés</h2>
         <ul class="list">
-            <li><span>TypeScript : les bases</span><span class="badge badge-amber">Moyen</span></li>
-            <li><span>Accessibilité web</span><span class="badge badge-green">Facile</span></li>
+            <?php foreach($sujets_non_présonter as $element) :?>
+            <li><span><?= htmlspecialchars($element['titre']) ?></span><span class="badge badge-amber"><?= htmlspecialchars($difficult[$element['difficulte']]) ?></span></li>
+            <?php endforeach; ?>
         </ul>
     </section>
 
     <section class="card">
         <h2>Apprenants sans présentation</h2>
         <ul class="list">
-            <li><span>Anas Bennani</span><span class="badge badge-red">0 présentation</span></li>
+            <?php foreach($apprenants_sans_presentation as $element) :?>
+            <li><span><?= htmlspecialchars($element['prenom'] ." ".$element['nom']) ?></span><span class="badge badge-red">0 présentation</span></li>
+            <?php endforeach; ?>
         </ul>
     </section>
 </div>
