@@ -64,7 +64,7 @@
                 <td><?= htmlspecialchars($apprenant['email']) ?></td>
                 <td><span class="badge"><?= htmlspecialchars($apprenant['classe']) ?></span></td>
                 <td class="actions">
-                    <a class="btn btn-light btn-sm" href="../apprenants/edit.html?id=1">Modifier</a>
+                    <a class="btn btn-light btn-sm" href="../apprenants/edit.php?id=<?= $apprenant['id'] ?>">Modifier</a>
                     <form method="post" action="delete.php">
                         <input type="hidden" name="id" value="<?= $apprenant['id'] ?>">
                         <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
