@@ -1,6 +1,7 @@
 <?php
  require __DIR__ ."/../database.php";
  $apprenants=$pdo->query("SELECT * FROM apprenants")->fetchAll();
+ 
 ?>
 
 
@@ -32,12 +33,16 @@
         <h1>Apprenants</h1>
         <p class="subtitle">Les apprenants de la classe.</p>
     </div>
-    <a class="btn" href="../apprenants/create.html">+ Ajouter un apprenant</a>
+    <a class="btn" href="../apprenants/create.php">+ Ajouter un apprenant</a>
 </div>
 
 <!-- Message de succès -->
+<?php if (isset($_GET['message']) && $_GET['message'] === 'success'): ?>
+    <div class="alert alert-success">Apprenants supprimé avec succès !</div>
+<?php endif; ?>
+<?php if (isset($_GET['message']) && $_GET['message'] === 'successajouter'): ?>
 <div class="alert alert-success">L'apprenant a bien été enregistré.</div>
-
+<?php endif; ?>
 <!-- Tableau des apprenants -->
 <section class="card table-wrap">
     <table>
@@ -52,6 +57,7 @@
         </thead>
         <tbody>
             <?php foreach($apprenants as $apprenant) :?>
+            
             <tr>
                 <td><?= htmlspecialchars($apprenant['nom']) ?></td>
                 <td><?= htmlspecialchars($apprenant['prenom']) ?></td>
@@ -59,8 +65,8 @@
                 <td><span class="badge"><?= htmlspecialchars($apprenant['classe']) ?></span></td>
                 <td class="actions">
                     <a class="btn btn-light btn-sm" href="../apprenants/edit.html?id=1">Modifier</a>
-                    <form method="post" action="#">
-                        <input type="hidden" name="id" value="1">
+                    <form method="post" action="delete.php">
+                        <input type="hidden" name="id" value="<?= $apprenant['id'] ?>">
                         <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
                     </form>
                 </td>
